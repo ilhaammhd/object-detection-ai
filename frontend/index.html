@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Object Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOLOv8 + FastAPI</p>
+                <h1>Object Detection</h1>
+            </div>
+            <button id="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+        </header>
+
+        <main class="workspace">
+            <section class="intro">
+                <div>
+                    <h2>Upload an image to detect objects</h2>
+                    <p>Choose a JPG, PNG, or WEBP image. The model will return labels, confidence scores, and bounding boxes.</p>
+                </div>
+                <span class="status-pill" id="status-pill">Ready for upload</span>
+            </section>
+
+            <section class="content-grid">
+                <aside class="side-panel">
+                    <h3>How it works</h3>
+                    <ol>
+                        <li>Upload an image</li>
+                        <li>Run object detection</li>
+                        <li>Review the results</li>
+                    </ol>
+
+                    <div class="model-info">
+                        <span>Model</span>
+                        <strong>YOLOv8</strong>
+                    </div>
+                    <div class="model-info">
+                        <span>Backend</span>
+                        <strong>FastAPI</strong>
+                    </div>
+                </aside>
+
+                <section class="upload-section" id="upload-zone">
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+
+                    <div class="upload-content">
+                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6H16a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                            </path>
+                        </svg>
+
+                        <h3>Drop image here</h3>
+                        <p>or click to browse files</p>
+                        <button class="primary-action" type="button">Select Image</button>
+                    </div>
+                </section>
+
+                <section class="loader-section" id="loader" style="display: none;">
+                    <div>
+                        <div class="spinner"></div>
+                        <h3>Analyzing image</h3>
+                        <p>Please wait while the model runs inference.</p>
+                    </div>
+                </section>
+
+                <section class="results-section" id="results-zone" style="display: none;">
+                    <div class="canvas-stage">
+                        <div class="section-header">
+                            <div>
+                                <p class="eyebrow">Output</p>
+                                <h3>Detected objects</h3>
+                            </div>
+                            <span class="image-name" id="image-name">Uploaded image</span>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="output-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <aside class="results-sidebar">
+                        <div class="section-header stacked">
+                            <div>
+                                <p class="eyebrow">Results</p>
+                                <h3>Predictions</h3>
+                            </div>
+                            <span class="summary-count" id="detection-count">0 results</span>
+                        </div>
+
+                        <ul id="detections-list"></ul>
+
+                        <button class="reset-btn" id="reset-btn" type="button">Detect Another Image</button>
+                    </aside>
+                </section>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by YOLOv8 and FastAPI.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
