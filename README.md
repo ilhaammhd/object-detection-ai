@@ -1,6 +1,6 @@
-# VisionDetect - AI Object Detection
+# Object Detection AI
 
-VisionDetect is a web-based object detection application built with **YOLOv8**, **FastAPI**, and a static **HTML/CSS/JavaScript** frontend. Upload an image, run inference through the backend API, and inspect detected objects with bounding boxes, labels, and confidence scores drawn on a canvas.
+Object Detection AI is a web-based object detection application built with **YOLOv8**, **FastAPI**, and a static **HTML/CSS/JavaScript** frontend. Upload an image, run inference through the backend API, and inspect detected objects with bounding boxes, labels, and confidence scores drawn on a canvas.
 
 ## Features
 
@@ -46,11 +46,9 @@ object_detection/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/object_detection.git
-cd object_detection
+git clone https://github.com/ilhaammhd/object-detection-ai.git
+cd object-detection-ai
 ```
-
-Replace `your-username` with your GitHub username after you create the repository.
 
 ### 2. Create a Virtual Environment
 
