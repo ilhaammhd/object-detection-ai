@@ -6,156 +6,78 @@
     <title>AI Object Detection</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="app-container">
-        <header class="hero">
-            <nav class="topbar">
-                <div class="brand-mark">
-                    <span class="brand-dot"></span>
-                    <div>
-                        <span class="brand-name">VisionDetect</span>
-                        <p class="brand-subtitle">Computer Vision Console</p>
-                    </div>
-                </div>
-                <button id="theme-toggle" aria-label="Toggle color theme">Dark</button>
-            </nav>
-
-            <div class="hero-grid">
-                <div class="hero-copy">
-                    <div class="eyebrow">Operational object detection workspace</div>
-                    <h1>Professional image analysis with a calmer, executive-grade interface.</h1>
-                    <p>
-                        Review uploads, run YOLOv8 inference, and inspect detections in a layout designed to feel closer to
-                        a polished internal product than a demo page.
-                    </p>
-
-                    <div class="hero-actions">
-                        <button class="primary-action" type="button" onclick="document.getElementById('image-upload').click()">
-                            Upload Image
-                        </button>
-                        <div class="hero-note">Supports JPG, PNG, and WEBP with immediate annotated review.</div>
-                    </div>
-                </div>
-
-                <aside class="hero-panel">
-                    <div class="panel-chip">System snapshot</div>
-                    <div class="hero-metrics">
-                        <div class="metric-card">
-                            <span class="metric-value">YOLOv8</span>
-                            <span class="metric-label">Inference model</span>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">FastAPI</span>
-                            <span class="metric-label">Backend service</span>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">Canvas</span>
-                            <span class="metric-label">Visual overlay</span>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">Live</span>
-                            <span class="metric-label">Upload workflow</span>
-                        </div>
-                    </div>
-                    <div class="hero-annotation">
-                        Built for reviews, demos, and internal tooling where clean presentation matters as much as model output.
-                    </div>
-                </aside>
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOLOv8 + FastAPI</p>
+                <h1>Object Detection</h1>
             </div>
+            <button id="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
         </header>
 
-        <section class="overview-strip" aria-label="Application highlights">
-            <article class="info-card">
-                <span class="info-kicker">01</span>
-                <h2>Surveillance and Security</h2>
-                <p>The system can be applied in surveillance environments to detect and monitor objects or individuals, enhancing security through automated analysis.</p>
-            </article>
-            <article class="info-card">
-                <span class="info-kicker">02</span>
-                <h2>Autonomous Systems</h2>
-                <p>Object detection enables intelligent decision-making in autonomous systems such as robotic vehicles by identifying obstacles and surroundings in real time.</p>
-            </article>
-            <article class="info-card">
-                <span class="info-kicker">03</span>
-                <h2>Smart City Applications</h2>
-                <p>The model can be integrated into smart city solutions for traffic monitoring, waste management, and public safety through automated visual analysis.</p>
-            </article>
-        </section>
-
         <main class="workspace">
-            <section class="workspace-header">
+            <section class="intro">
                 <div>
-                    <p class="section-label">Detection workspace</p>
-                    <h2>Upload an image and inspect predictions</h2>
-                    <p class="workspace-caption">All interactions below remain connected to the current frontend script and backend API.</p>
+                    <h2>Upload an image to detect objects</h2>
+                    <p>Choose a JPG, PNG, or WEBP image. The model will return labels, confidence scores, and bounding boxes.</p>
                 </div>
                 <span class="status-pill" id="status-pill">Ready for upload</span>
             </section>
 
-            <div class="workspace-shell">
-                <aside class="workspace-sidepanel">
-                    <div class="sidepanel-card">
-                        <p class="section-label">Workflow</p>
-                        <h3>Three-step review</h3>
-                        <ol class="process-list">
-                            <li>Select an image</li>
-                            <li>Wait for inference</li>
-                            <li>Inspect detections</li>
-                        </ol>
-                    </div>
+            <section class="content-grid">
+                <aside class="side-panel">
+                    <h3>How it works</h3>
+                    <ol>
+                        <li>Upload an image</li>
+                        <li>Run object detection</li>
+                        <li>Review the results</li>
+                    </ol>
 
-                    <div class="sidepanel-card">
-                        <p class="section-label">Output</p>
-                        <h3>What you get</h3>
-                        <div class="tag-list">
-                            <span>Object labels</span>
-                            <span>Confidence scores</span>
-                            <span>Bounding boxes</span>
-                            <span>Canvas preview</span>
-                        </div>
+                    <div class="model-info">
+                        <span>Model</span>
+                        <strong>YOLOv8</strong>
+                    </div>
+                    <div class="model-info">
+                        <span>Backend</span>
+                        <strong>FastAPI</strong>
                     </div>
                 </aside>
 
-                <div class="upload-section" id="upload-zone">
+                <section class="upload-section" id="upload-zone">
                     <input type="file" id="image-upload" accept="image/*" hidden>
 
                     <div class="upload-content">
-                        <div class="upload-badge">Secure local upload</div>
                         <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                d="M7 16a4 4 0 01-.88-7.9A5 5 0 1115.9 6H16a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
                             </path>
                         </svg>
 
-                        <h3>Drop your image here or <span class="highlight">browse files</span></h3>
-                        <p>Best suited for product photos, traffic scenes, warehouse frames, and surveillance-style captures.</p>
-
-                        <div class="upload-meta">
-                            <span>Fast preview</span>
-                            <span>Bounding boxes</span>
-                            <span>Confidence scores</span>
-                        </div>
+                        <h3>Drop image here</h3>
+                        <p>or click to browse files</p>
+                        <button class="primary-action" type="button">Select Image</button>
                     </div>
-                </div>
+                </section>
 
-                <div class="loader-section" id="loader" style="display: none;">
+                <section class="loader-section" id="loader" style="display: none;">
                     <div>
                         <div class="spinner"></div>
-                        <h3>Running inference</h3>
-                        <p>Analyzing image and preparing detection overlays...</p>
+                        <h3>Analyzing image</h3>
+                        <p>Please wait while the model runs inference.</p>
                     </div>
-                </div>
+                </section>
 
-                <div class="results-section" id="results-zone" style="display: none;">
+                <section class="results-section" id="results-zone" style="display: none;">
                     <div class="canvas-stage">
-                        <div class="stage-header">
+                        <div class="section-header">
                             <div>
-                                <p class="section-label">Annotated output</p>
-                                <h3>Detected objects overlay</h3>
+                                <p class="eyebrow">Output</p>
+                                <h3>Detected objects</h3>
                             </div>
                             <span class="image-name" id="image-name">Uploaded image</span>
                         </div>
@@ -166,29 +88,24 @@
                     </div>
 
                     <aside class="results-sidebar">
-                        <div class="sidebar-header">
+                        <div class="section-header stacked">
                             <div>
-                                <p class="section-label">Detections</p>
-                                <h2>Prediction summary</h2>
-                                <p class="sidebar-caption">Confidence values are listed here for quick review alongside the annotated image.</p>
+                                <p class="eyebrow">Results</p>
+                                <h3>Predictions</h3>
                             </div>
-                            <div class="summary-count" id="detection-count">0 results</div>
+                            <span class="summary-count" id="detection-count">0 results</span>
                         </div>
 
                         <ul id="detections-list"></ul>
 
-                        <button class="reset-btn" id="reset-btn">
-                            Detect Another Image
-                        </button>
+                        <button class="reset-btn" id="reset-btn" type="button">Detect Another Image</button>
                     </aside>
-                </div>
-            </div>
+                </section>
+            </section>
         </main>
 
         <footer>
             <p>Powered by YOLOv8 and FastAPI.</p>
-            <span class="footer-separator"></span>
-            <p>Designed for crisp demos, quick validations, and modern internal tooling.</p>
         </footer>
     </div>
 
