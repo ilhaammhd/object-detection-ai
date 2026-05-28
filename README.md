@@ -155,6 +155,4 @@ model = YOLO("runs/detect/custom_train/weights/best.pt")
 - Larger YOLOv8 models may improve accuracy but require more compute.
 - The frontend currently calls `http://localhost:8000/api/predict`, so keep the backend running on port `8000` unless you update `frontend/main.js`.
 
-## License
 
-This project is for educational and demonstration purposes. Add a license file before publishing if you want to define reuse terms clearly.
